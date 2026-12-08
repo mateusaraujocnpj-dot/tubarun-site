@@ -1,0 +1,39 @@
+# Publica o site em tubarun.com.br/site (hospedagem TurboCloud) a cada atualização no GitHub.
+# Precisa de 3 segredos em Settings › Secrets and variables › Actions:
+#   FTP_SERVER   — ex.: ftp.tubarun.com.br
+#   FTP_USERNAME — conta FTP com pasta raiz em public_html/site
+#   FTP_PASSWORD — senha dessa conta FTP
+name: Publicar na TurboCloud (tubarun.com.br/site)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: turbocloud-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o site
+        uses: actions/checkout@v4
+
+      - name: Enviar por FTP para a pasta /site
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+            vercel.json
