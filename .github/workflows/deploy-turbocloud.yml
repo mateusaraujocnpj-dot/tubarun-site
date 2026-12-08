@@ -24,8 +24,8 @@ jobs:
       - name: Enviar por FTP para a pasta /site
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: ftp.tubarun.com.br
+          username: deploy@tubarun.com.br
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
