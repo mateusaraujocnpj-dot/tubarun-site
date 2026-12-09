@@ -12,12 +12,14 @@
 <meta property="og:title" content="Tubarun — Um ecossistema esportivo">
 <meta property="og:description" content="Academia, Assessoria Esportiva, Eventos e Loja. Muito além do treino: um jeito de viver.">
 <meta property="og:image" content="assets/img/head1.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>Tubarun — Um ecossistema esportivo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Strichpunkt+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="preload" href="assets/fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-tight-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/inter-tight-latin-700-normal.woff2) format('woff2')}
+
 body{margin:0;background:#fff;color:#000;font-family:'Strichpunkt Sans','Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:hover{color:inherit}
@@ -46,6 +48,11 @@ html{scroll-behavior:smooth}
 .faq-q:hover{color:#2f8f71}
 .scroller{scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#50D0A8 #191919}
 .scroller > article{scroll-snap-align:start}
+
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:#000;color:#fff;padding:12px 18px;border-radius:9px;font-weight:600;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px;outline:3px solid #50D0A8;outline-offset:2px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #50D0A8;outline-offset:3px;border-radius:6px}
+footer a:focus-visible{outline-color:#fff}
 </style>
 <style>
 .bg-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease}
@@ -267,6 +274,7 @@ body{overflow-x:clip}
 <body>
 <div style="width: 100%; overflow-x: clip">
 
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="topbar" style="position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; width: 100%; margin: 0; padding: 14px max(clamp(18px, 3vw, 34px), calc((100% - 1412px) / 2 + 34px)); box-sizing: border-box; background: rgba(255,255,255,.96); color: #000">
 <a href="#inicio" class="brand" aria-label="Tubarun — início" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #000"><img src="assets/img/logo_menu.webp" alt="Tubarun" style="display: block; height: 28px; width: auto"></a>
 <nav class="nav" id="menu-principal" aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 6px 26px">
@@ -280,6 +288,7 @@ body{overflow-x:clip}
 <a class="tb-btn tb-mint top-cta wa-link" href="https://wa.me/5541996463252?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Tubarun%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" data-msg="Olá! Vim pelo site da Tubarun e quero mais informações." style="min-height: 50px; padding: 6px 6px 6px 18px; font-size: 14px">Entrar em contato <span class="ar" style="width: 36px; height: 36px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .7.4.8 1 1.5 1.7 2.1.7.6 1.4 1 2.2 1.3.3.1.5 0 .6-.1l.8-.9c.2-.2.4-.3.7-.2l1.8.9c.3.1.5.2.5.4 0 .5-.1 1.2-.6 1.7-.5.5-1.4 1-2.4.9-1-.1-2.6-.6-4.3-2.1-2-1.8-3-3.6-3.3-4.8-.3-1.2.1-2.2.6-2.9Z" fill="currentColor"></path></svg></span></a>
 <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
 </header>
+<main id="conteudo">
 <!-- ============ HERO ============ -->
 <section id="inicio" style="padding: 0 14px 14px; box-sizing: border-box">
 <div style="position: relative; background: #000; color: #fff; border-radius: 22px; overflow: hidden; min-height: 820px">
@@ -453,7 +462,7 @@ body{overflow-x:clip}
 <p style="margin: 0 0 18px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #646464">Essa é a família Tubarun</p>
 <h2 style="margin: 0; font-size: clamp(38px, 5vw, 66px); font-weight: 600; line-height: .92; letter-spacing: -.055em">A GENTE TREINA.<br>A GENTE VIVE JUNTO.</h2>
 </div>
-<p style="flex: 1 1 340px; max-width: 420px; margin: 0; font-size: 16px; line-height: 1.65; color: #646464">Treinos, eventos, bastidores, encontros e aquela resenha depois da atividade. Aqui vai entrar a Tubarun de verdade, pelas fotos de quem faz parte.</p>
+<p style="flex: 1 1 340px; max-width: 420px; margin: 0; font-size: 16px; line-height: 1.65; color: #646464">Treinos, eventos, bastidores, encontros e aquela resenha depois da atividade. A Tubarun de verdade, pelas fotos de quem faz parte.</p>
 </div>
 <div class="g-grid">
 <figure class="g-tile g-big"><img src="assets/img/g_medals.webp" alt="Turma da Tubarun com medalhas depois de uma corrida de rua" loading="lazy" style="object-position: 50% 50%"><figcaption><div class="g-title g-title-lg">OS MOMENTOS DA<br>NOSSA FAMÍLIA</div><div class="g-sub">Corrida, medalha no peito e a galera junto.</div></figcaption></figure>
@@ -594,6 +603,7 @@ body{overflow-x:clip}
 </div>
 </section>
 
+</main>
 <!-- ============ RODAPÉ ============ -->
 <footer style="background: #000; color: #fff; padding: 64px 0 32px">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
@@ -613,8 +623,8 @@ body{overflow-x:clip}
 </nav>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 24px; font-size: 13px; color: #8a8a8a">
-<span>© 2026 Tubarun. Todos os direitos reservados.</span>
-<span>Academia · Assessoria · Eventos · Loja</span>
+<span>© 2026 Tubarun. Todos os direitos reservados. Av. Beira-Mar, 14, Pontal do Paraná – PR · <a href="mailto:tubarun.assessoria@gmail.com" style="color: #dddddd">tubarun.assessoria@gmail.com</a></span>
+<nav aria-label="Páginas legais" style="display: flex; flex-wrap: wrap; gap: 8px 18px"><a href="privacidade.html" style="color: #dddddd">Privacidade</a><a href="termos.html" style="color: #dddddd">Termos de uso</a><a href="trocas-e-cancelamentos.html" style="color: #dddddd">Trocas e cancelamentos</a></nav>
 </div>
 </div>
 </footer>

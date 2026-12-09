@@ -39,3 +39,4 @@ jobs:
             .github/**
             README.md
             vercel.json
+            tools/**
