@@ -6,7 +6,7 @@ import os, html
 EMPRESA = {
     "nome": "Tubarun",
     "razao_social": None,   # ex.: "Tubarun Assessoria Esportiva Ltda"  (pendente)
-    "cnpj": None,           # ex.: "00.000.000/0001-00"                (pendente)
+    "cnpj": "33.786.023/0001-22",
     "responsavel": "Nilton Santos",
     "endereco": "Av. Beira-Mar, 14, Pontal do Paraná – PR",
     "email": "tubarun.assessoria@gmail.com",
